@@ -1,0 +1,3 @@
+import { prisma } from "@/lib/prisma";
+export function originAllowed(request:Request){const origin=request.headers.get("origin");if(!origin)return true;try{return new URL(origin).host===new URL(request.url).host;}catch{return false;}}
+export async function checkAiQuota(userId:string){const now=Date.now();const minute=new Date(now-60_000);const day=new Date(now-24*60*60_000);const [recent,daily]=await Promise.all([prisma.aIUsageRecord.count({where:{userId,createdAt:{gte:minute}}}),prisma.aIUsageRecord.count({where:{userId,createdAt:{gte:day}}})]);return {allowed:recent<10&&daily<100,reason:daily>=100?"You’ve reached today’s free AI study limit. Come back tomorrow.":recent>=10?"You’re asking questions quickly. Take a short pause and try again in a minute.":undefined};}

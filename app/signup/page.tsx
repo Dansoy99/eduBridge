@@ -1,0 +1,3 @@
+import { Brand } from "@/components/brand";
+import { SignupForm } from "@/components/auth-forms";
+export default function SignupPage(){return <main id="main-content" className="auth-wrap"><section className="auth-aside"><Brand/><div className="auth-aside-copy"><span className="eyebrow">A SPACE TO LEARN YOUR WAY</span><h1>There&apos;s no<br/><span className="text-gradient">wrong pace.</span></h1><p>One question, one new idea, one small step at a time. Let&apos;s make learning feel a little more yours.</p></div><div className="auth-aside-foot">© 2026 EduBridge · Free to get started</div></section><section className="auth-form-side"><SignupForm/></section></main>}

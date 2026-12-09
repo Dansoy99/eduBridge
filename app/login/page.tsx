@@ -1,0 +1,4 @@
+import { Suspense } from "react";
+import { Brand } from "@/components/brand";
+import { LoginForm } from "@/components/auth-forms";
+export default function LoginPage(){return <main id="main-content" className="auth-wrap"><section className="auth-aside"><Brand/><div className="auth-aside-copy"><span className="eyebrow">GOOD TO SEE YOU AGAIN</span><h1>Keep your<br/><span className="text-gradient">curiosity going.</span></h1><p>Your questions, your pace, your own little wins. Your learning space is waiting for you.</p></div><div className="auth-aside-foot">© 2026 EduBridge · Learning belongs to everyone</div></section><section className="auth-form-side"><Suspense fallback={<p>Loading…</p>}><LoginForm googleEnabled={Boolean(process.env.GOOGLE_CLIENT_ID&&process.env.GOOGLE_CLIENT_SECRET)}/></Suspense></section></main>}

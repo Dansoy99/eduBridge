@@ -1,0 +1,3 @@
+import { AppShell } from "@/components/app-shell";
+export const dynamic="force-dynamic";
+export default function QuizzesPage(){return <AppShell title="Quizzes"><div className="page-title-row"><div><h1>Quizzes</h1><p>Practice in small, low-pressure steps.</p></div></div><section className="surface empty-state"><div className="empty-icon">Q</div><h3>Quiz generation is the next study-tools phase</h3><p>Quiz records and question types are modeled in the database, but question generation, timers, grading, and attempt history are not enabled in this build yet. Your learning data will not be replaced with demo scores.</p></section></AppShell>}

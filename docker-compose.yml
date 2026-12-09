@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: edubridge
+      POSTGRES_USER: edubridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edubridge_local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edubridge -d edubridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://edubridge:${POSTGRES_PASSWORD:-edubridge_local_only}@postgres:5432/edubridge?schema=public
+      AUTH_URL: ${AUTH_URL:-http://localhost:3000}
+      DOCUMENT_STORAGE_DIR: /app/private-uploads
+    ports:
+      - "3000:3000"
+    volumes:
+      - private_uploads:/app/private-uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  private_uploads:
